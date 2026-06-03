@@ -1,0 +1,8 @@
+
+<!DOCTYPE html><html><head><title>Cart</title><link rel='stylesheet' href='css/style.css'></head>
+<body><div class='container'><h1>Your Cart</h1><div id='cart'></div><a href='checkout.html'><button>Checkout</button></a></div>
+<script>
+let cart=JSON.parse(localStorage.getItem('cart')||'[]');
+let total=0;
+document.getElementById('cart').innerHTML=cart.map(i=>{total+=i.price; return '<p>'+i.name+' £'+i.price+'</p>'}).join('')+'<h2>Total £'+total+'</h2>';
+</script></body></html>
